@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daxeron Design – Prostory a předměty s charakterem</title>
+<meta name="description" content="Daxeron Design navrhuje interiéry, nábytek a předměty – s citem pro tvar, barvu a materiál.">
+<meta property="og:title" content="Daxeron Design – Prostory a předměty s charakterem">
+<meta property="og:description" content="Návrhy interiérů, nábytku a předmětů.">
+<meta property="og:url" content="https://daxerondesign.eu/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F7E1DC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 30V16a12 12 0 0 1 24 0v14z' fill='%233B1F2B'/%3E%3Ccircle cx='24' cy='8' r='6' fill='%23E0A526'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ruze: #F7E1DC;
+    --svestka: #3B1F2B;
+    --oliva: #6B7A2A;
+    --horcice: #E0A526;
+    --cihla: #B4533C;
+    --mlecna: #FFF8F4;
+    --futura: Futura, "Century Gothic", "Avenir Next", "Trebuchet MS", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ruze); color: var(--svestka); font: 400 1.0625rem/1.65 var(--futura); }
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--oliva); outline-offset: 3px; border-radius: 4px; }
+  .obal { max-width: 76rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+
+  [data-zentrale]:empty { display: none; }
+  .polozka:not(:has([data-zentrale]:not(:empty))) { display: none; }
+
+  /* Záhlaví */
+  .zahlavi { display: flex; justify-content: space-between; align-items: center; padding-block: 1.5rem; }
+  .logo { display: inline-flex; align-items: center; gap: .55rem; font-weight: 700; letter-spacing: .12em; text-decoration: none; font-size: 1rem; }
+  .logo svg { width: 1.6rem; height: 1.6rem; }
+  .zahlavi nav { display: flex; gap: 1.6rem; font-weight: 500; }
+  .zahlavi nav a { text-decoration: none; padding-block: .2rem; border-bottom: 2px solid transparent; }
+  .zahlavi nav a:hover { border-color: var(--horcice); }
+
+  /* Úvod: kompozice tvarů */
+  .uvod { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(2rem, 6vh, 4rem) clamp(4rem, 10vh, 7rem); }
+  .uvod h1 { font-size: clamp(2.6rem, 5.6vw, 5rem); line-height: 1.02; font-weight: 700; letter-spacing: -.02em; }
+  .uvod p { margin-top: 1.5rem; font-size: 1.2rem; max-width: 30rem; }
+  .akce { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+  .tlacitko { display: inline-flex; align-items: center; gap: .5rem; font: 600 1rem var(--futura); padding: .85rem 1.4rem; border-radius: 999px; border: 2px solid var(--svestka); background: var(--svestka); color: var(--mlecna); text-decoration: none; cursor: pointer; }
+  .tlacitko.obrys { background: transparent; color: var(--svestka); }
+  .tlacitko:hover { background: var(--oliva); border-color: var(--oliva); color: var(--mlecna); }
+
+  .scena { position: relative; aspect-ratio: 1; width: 100%; max-width: 34rem; justify-self: end; }
+  .tvar { position: absolute; transition: all .9s cubic-bezier(.7, 0, .2, 1); }
+  .oblouk { background: var(--svestka); border-radius: 999px 999px 0 0; }
+  .kruh { background: var(--horcice); border-radius: 50%; }
+  .pulkruh { background: var(--cihla); border-radius: 0 0 999px 999px; }
+  .obdelnik { background: var(--oliva); border-radius: 6px; }
+  .okno { background: var(--mlecna); border-radius: 999px 999px 0 0; }
+  .podlaha { background: rgba(59, 31, 43, .12); border-radius: 4px; }
+
+  /* Služby: každá dlaždice má vlastní tvar */
+  .sluzby { padding-block: clamp(4rem, 10vh, 7rem); }
+  .nadpis { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; letter-spacing: -.015em; margin-bottom: 2.5rem; max-width: 20ch; }
+  .dlazdice { display: grid; grid-template-columns: 1.3fr 1fr 1fr; grid-auto-rows: minmax(15rem, auto); gap: 1rem; }
+  .dlazdice article { padding: 2rem; display: flex; flex-direction: column; justify-content: flex-end; gap: .6rem; }
+  .dlazdice h3 { font-size: 1.5rem; font-weight: 700; }
+  .d1 { background: var(--svestka); color: var(--mlecna); border-radius: 200px 200px 16px 16px; grid-row: span 2; }
+  .d2 { background: var(--horcice); border-radius: 16px; }
+  .d3 { background: var(--mlecna); border-radius: 16px 120px 16px 16px; }
+  .d4 { background: var(--oliva); color: var(--mlecna); border-radius: 16px 16px 120px 16px; grid-column: span 2; }
+
+  /* Jak pracujeme */
+  .prace { background: var(--mlecna); padding-block: clamp(4rem, 10vh, 7rem); border-radius: 48px 48px 0 0; }
+  .kroky { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; counter-reset: k; }
+  .kroky li { counter-increment: k; }
+  .kroky li::before { content: counter(k); display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--ruze); font-weight: 700; font-size: 1.2rem; margin-bottom: 1rem; }
+  .kroky li:nth-child(2)::before { border-radius: 999px 999px 0 0; background: var(--horcice); }
+  .kroky li:nth-child(3)::before { border-radius: 8px; background: var(--oliva); color: var(--mlecna); }
+  .kroky li:nth-child(4)::before { border-radius: 0 0 999px 999px; background: var(--svestka); color: var(--mlecna); }
+  .kroky h3 { font-size: 1.2rem; margin-bottom: .4rem; }
+
+  /* Kontakt */
+  .kontakt { background: var(--svestka); color: var(--mlecna); padding-block: clamp(4rem, 12vh, 8rem) 0; }
+  .kontakt-mrizka { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem; align-items: end; }
+  .kontakt h2 { font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1.05; font-weight: 700; }
+  .kontakt .mail { display: inline-block; margin-top: 1.5rem; font-size: clamp(1.2rem, 2.2vw, 1.7rem); font-weight: 600; color: var(--horcice); text-underline-offset: .25em; overflow-wrap: anywhere; }
+  .kontakt .udaje { display: grid; gap: .25rem; opacity: .85; }
+  .pata { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: clamp(3rem, 8vh, 5rem); padding-block: 1.5rem; border-top: 1px solid rgba(255, 248, 244, .2); font-size: .95rem; }
+
+  @media (max-width: 900px) {
+    .uvod, .kontakt-mrizka { grid-template-columns: 1fr; }
+    .scena { justify-self: center; max-width: 26rem; }
+    .dlazdice { grid-template-columns: 1fr 1fr; }
+    .d1 { grid-row: auto; grid-column: span 2; min-height: 16rem; }
+    .kroky { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .zahlavi nav a:not(.vzdy) { display: none; }
+    .dlazdice { grid-template-columns: 1fr; }
+    .d1, .d4 { grid-column: auto; }
+    .kroky { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tvar { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="obal">
+  <header class="zahlavi">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 30V16a12 12 0 0 1 24 0v14z" fill="#3B1F2B"/><circle cx="24" cy="8" r="6" fill="#E0A526"/></svg>
+      DAXERON
+    </a>
+    <nav aria-label="Navigace">
+      <a href="#sluzby">Služby</a>
+      <a href="#prace">Jak pracujeme</a>
+      <a class="vzdy" href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <section class="uvod" aria-labelledby="titulek">
+    <div>
+      <h1 id="titulek">Prostory a předměty, které mají charakter.</h1>
+      <p>Daxeron Design navrhuje interiéry, nábytek a předměty – s citem pro tvar, barvu a materiál.</p>
+      <div class="akce">
+        <a class="tlacitko" href="#kontakt">Začít projekt</a>
+        <button class="tlacitko obrys" type="button" id="preskladat" aria-controls="scena">Přeskládat kompozici</button>
+      </div>
+    </div>
+    <div class="scena" id="scena" role="img" aria-label="Abstraktní kompozice z oblouků, kruhů a obdélníků připomínající interiér">
+      <div class="tvar podlaha"></div>
+      <div class="tvar oblouk"></div>
+      <div class="tvar okno"></div>
+      <div class="tvar kruh"></div>
+      <div class="tvar pulkruh"></div>
+      <div class="tvar obdelnik"></div>
+    </div>
+  </section>
+</div>
+
+<section class="sluzby obal" id="sluzby" aria-labelledby="sluzby-titulek">
+  <h2 class="nadpis" id="sluzby-titulek">Co navrhujeme</h2>
+  <div class="dlazdice">
+    <article class="d1"><h3>Interiéry</h3><p>Byty, kanceláře i obchody – od dispozice po poslední detail.</p></article>
+    <article class="d2"><h3>Nábytek</h3><p>Kusy na míru, které sedí do prostoru i do života.</p></article>
+    <article class="d3"><h3>Předměty</h3><p>Svítidla, doplňky a drobné objekty s jasnou formou.</p></article>
+    <article class="d4"><h3>Barvy a materiály</h3><p>Sestavíme paletu povrchů, látek a barev, která drží celek pohromadě.</p></article>
+  </div>
+</section>
+
+<section class="prace" id="prace" aria-labelledby="prace-titulek">
+  <div class="obal">
+    <h2 class="nadpis" id="prace-titulek">Jak pracujeme</h2>
+    <ol class="kroky">
+      <li><h3>Poznání</h3><p>Prohlédneme prostor a zjistíme, jak ho chcete používat.</p></li>
+      <li><h3>Koncept</h3><p>Navrhneme směr – tvary, barvy a materiály v jednom celku.</p></li>
+      <li><h3>Návrh</h3><p>Rozpracujeme detaily, výkresy a výběr konkrétních prvků.</p></li>
+      <li><h3>Realizace</h3><p>Pomůžeme s výrobou a dohlédneme na to, aby výsledek odpovídal návrhu.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt" aria-labelledby="kontakt-titulek">
+  <div class="obal">
+    <div class="kontakt-mrizka">
+      <div>
+        <h2 id="kontakt-titulek">Máte prostor, který čeká na nápad?</h2>
+        <a class="mail" data-zentrale="email" href="mailto:studio@daxerondesign.eu">studio@daxerondesign.eu</a>
+      </div>
+      <div class="udaje">
+        <p class="polozka"><strong><span data-zentrale="firma">Daxeron Design</span></strong></p>
+        <p class="polozka"><span data-zentrale="ansprechpartner"></span></p>
+        <p class="polozka"><span data-zentrale="adresse"></span></p>
+        <p class="polozka"><span data-zentrale="stadt"></span></p>
+        <p class="polozka"><span data-zentrale="land"></span></p>
+      </div>
+    </div>
+    <footer class="pata">
+      <span>© <span data-zentrale="firma">Daxeron Design</span></span>
+      <a href="/impressum.html">Právní informace</a>
+    </footer>
+  </div>
+</section>
+
+<script>
+// Kompozice: každý tvar má několik poloh (v % scény). Tlačítko je přeskládá.
+(() => {
+  const POLOHY = [
+    { podlaha: [0, 82, 100, 18], oblouk: [8, 22, 40, 60], okno: [54, 10, 30, 46], kruh: [62, 60, 22, 22], pulkruh: [10, 82, 32, 14], obdelnik: [48, 66, 44, 16] },
+    { podlaha: [0, 82, 100, 18], oblouk: [52, 18, 40, 64], okno: [8, 8, 34, 50], kruh: [14, 60, 26, 26], pulkruh: [56, 82, 34, 16], obdelnik: [6, 70, 40, 12] },
+    { podlaha: [0, 82, 100, 18], oblouk: [30, 30, 40, 52], okno: [36, 4, 28, 30], kruh: [70, 14, 20, 20], pulkruh: [4, 30, 26, 14], obdelnik: [18, 70, 64, 12] }
+  ]
+  const scena = document.getElementById('scena')
+  let i = 0
+  function poloz(n) {
+    const p = POLOHY[n]
+    for (const [tvar, [x, y, w, h]] of Object.entries(p)) {
+      const el = scena.querySelector('.' + tvar)
+      Object.assign(el.style, { left: x + '%', top: y + '%', width: w + '%', height: h + '%' })
+    }
+  }
+  poloz(0)
+  document.getElementById('preskladat').addEventListener('click', () => { i = (i + 1) % POLOHY.length; poloz(i) })
+})()
+</script>
+</body>
+</html>
